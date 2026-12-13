@@ -78,7 +78,17 @@ Object oZoomEntrenador is a cWebView
             Procedure OnPrompt
                 Send NavigatePath
             End_Procedure
-        End_Object 
+            
+        End_Object
+                Object oDespedirBtn is a cWebButton
+            Set psCaption to "Despedir"
+            Set piColumnSpan to 3
+
+            Procedure OnClick
+                Send Request_ClearBindingTable of oequipoNombre
+                Send Request_Save of oentrenador_DD
+            End_Procedure
+        End_Object
     End_Object 
 
     Object oActionGroup is a cWebMenuGroup
