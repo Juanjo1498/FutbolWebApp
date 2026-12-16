@@ -1,0 +1,144 @@
+﻿
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebLabel.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebButton.pkg
+Use cWebGroup.pkg
+
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
+
+Object oSelectJugadorPosicion is a cWebView
+    Set psCaption to "Sus posiciones"
+
+    // ---- DDOs ----
+    Object oliga_DD is a cligaDataDictionary
+    End_Object
+
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object
+
+    Object ojugador_DD is a cjugadorDataDictionary
+        Set DDO_Server to oequipo_DD
+    End_Object
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+    End_Object
+
+    // DDO aparte para la lista de TODAS las posiciones
+    Object oPosicionTodas_DD is a cposicionDataDictionary
+    End_Object
+
+    Set Main_DD to ojugadorposicion_DD
+    Set Server to ojugadorposicion_DD
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+
+        Object oTituloLbl is a cWebLabel
+            Set psCaption to "Posiciones de:"
+            Set piColumnSpan to 12
+        End_Object
+
+        // ---- Lista izquierda: todas las posiciones ----
+        Object oTodasList is a cWebList
+            Set Server to oPosicionTodas_DD
+            Set piColumnIndex to 0
+            Set piColumnSpan to 5
+            Set piHeight to 300
+
+            Object oTodasNombreCol is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones Totales"
+                Set piWidth to 100
+            End_Object
+        End_Object
+
+        // ---- Botones del centro ----
+        Object oBotonesGrp is a cWebGroup
+            Set piColumnIndex to 5
+            Set piColumnSpan to 2
+            Set piColumnCount to 1
+            Set pbShowBorder to False
+            Set pbShowCaption to False
+
+            Object oAnadirBtn is a cWebButton
+                Set psCaption to "→"
+                Set piColumnSpan to 1
+
+                Procedure OnClick
+                    RowID riPos
+                    Get CurrentRowId of oPosicionTodas_DD to riPos
+                    If (IsNullRowId(riPos)) Begin
+                        Send ShowInfoBox "Selecciona una posición de la lista de la izquierda."
+                        Procedure_Return
+                    End
+                    Send Clear of ojugadorposicion_DD
+                    Send FindByRowId of oposicion_DD posicion.File_Number riPos
+                    Send Request_Save of ojugadorposicion_DD
+                                        Send RefreshListFromDD of oJugadorList
+                End_Procedure
+            End_Object
+
+            Object oQuitarBtn is a cWebButton
+                Set psCaption to "←"
+                Set piColumnSpan to 1
+
+                Procedure OnClick
+                    Boolean bHas
+                    Get HasRecord of ojugadorposicion_DD to bHas
+                    If (not(bHas)) Begin
+                        Send ShowInfoBox "Selecciona una posición de la lista de la derecha."
+                        Procedure_Return
+                    End
+                    Send Request_Delete of ojugadorposicion_DD
+                                        Send RefreshListFromDD of oJugadorList
+                End_Procedure
+            End_Object
+        End_Object
+
+        // ---- Lista derecha: posiciones del jugador ----
+        Object oJugadorList is a cWebList
+            Set Server to ojugadorposicion_DD
+            Set piColumnIndex to 7
+            Set piColumnSpan to 5
+            Set piHeight to 300
+
+            Object oJugPosNombreCol is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posiciones del jugador"
+                Set piWidth to 100
+            End_Object
+        End_Object
+    End_Object
+
+       // Al entrar: buscar el jugador, poner el título y cargar las listas
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        String sNombre sApellido
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+
+        If (NavigateData.iTable = jugador.File_Number) Begin
+            Send FindByRowId of ojugador_DD jugador.File_Number (DeserializeRowID(NavigateData.sRowID))
+        End
+
+        Get Field_Current_Value of ojugador_DD Field jugador.Nombre to sNombre
+        Get Field_Current_Value of ojugador_DD Field jugador.Apellido to sApellido
+        WebSet psCaption of oTituloLbl to ("Posiciones de: " + Trim(sNombre) + " " + Trim(sApellido))
+
+        Send RefreshListFromDD of oTodasList
+        Send RefreshListFromDD of oJugadorList
+    End_Procedure
+
+End_Object
