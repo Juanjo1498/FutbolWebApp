@@ -1,0 +1,114 @@
+﻿
+// SubirFiles.wo - Subir PDFs a las carpetas 'blanco' y 'negro'
+
+Use cWebView.pkg
+Use cWebGroup.pkg
+Use cWebHtmlBox.pkg
+Use cWebLabel.pkg
+Use cWebFileUploadButton.pkg
+Use cWebDragDropFileHelper.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Subir PDFs"
+    Set peWebViewStyle to wvsDrilldown
+    Set piColumnCount to 12
+    Set piMaxWidth to 1024
+
+    // ---- Utilidades ----
+
+    // Carpeta del proyecto, siempre acabada en "\"
+    Function RutaProyecto Returns String
+        String sHome
+        Get psHome of (phoWorkspace(ghoApplication)) to sHome
+        If (Right(sHome, 1) <> "\") Move (sHome + "\") to sHome
+        Function_Return sHome
+    End_Function
+
+    // True si el archivo termina en .pdf
+    Function EsPDF String sFileName Returns Boolean
+        Function_Return (Lowercase(Right(sFileName, 4)) = ".pdf")
+    End_Function
+
+    // Por seguridad, DataFlex solo deja subir a carpetas registradas
+    Procedure End_Construct_Object
+        String sHome
+        Forward Send End_Construct_Object
+        Get RutaProyecto to sHome
+        Send RegisterUploadFolder of ghoWebResourceManager (sHome + "blanco")
+        Send RegisterUploadFolder of ghoWebResourceManager (sHome + "negro")
+    End_Procedure
+
+    // ---- Botón: subir a 'blanco' ----
+    Object oSubirBlancoBtn is a cWebFileUploadButton
+        Set psCaption to "Subir PDF a 'blanco'"
+        Set psAccept to ".pdf,application/pdf"
+        Set piColumnSpan to 4
+
+        Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+            String sHome
+            Boolean bPdf
+            Get EsPDF sFileName to bPdf
+            If (not(bPdf)) Begin
+                Send ShowInfoBox ("'" + sFileName + "' no es un PDF. Solo se permiten archivos PDF.")
+                Function_Return ""
+            End
+            Get RutaProyecto to sHome
+            Function_Return (sHome + "blanco\" + sFileName)
+        End_Function
+
+        Procedure OnFileFinished String sFileName String sLocalPath
+            Forward Send OnFileFinished sFileName sLocalPath
+            Send ShowInfoBox ("PDF subido a 'blanco': " + sFileName)
+        End_Procedure
+    End_Object
+
+    // ---- Zona de arrastre: BLANCO ----
+    Object oBlancoGrp is a cWebGroup
+        Set psCaption to "Carpeta 'blanco'"
+        Set piColumnIndex to 0
+        Set piColumnSpan to 6
+        Set piColumnCount to 1
+
+        Object oBlancoHtml is a cWebHtmlBox
+            Set psHtml to '<div style="height:150px;border:2px dashed #999;display:flex;align-items:center;justify-content:center;">Arrastra aquí tus PDFs</div>'
+        End_Object
+    End_Object
+
+    // ---- Zona de arrastre: NEGRO ----
+    Object oNegroGrp is a cWebGroup
+        Set psCaption to "Carpeta 'negro'"
+        Set piColumnIndex to 6
+        Set piColumnSpan to 6
+        Set piColumnCount to 1
+
+        Object oNegroHtml is a cWebHtmlBox
+            Set psHtml to '<div style="height:150px;border:2px dashed #999;display:flex;align-items:center;justify-content:center;">Arrastra aquí tus PDFs</div>'
+        End_Object
+    End_Object
+
+    // ---- Drag & drop de archivos ----
+    Object oDropHelper is a cWebDragDropFileHelper
+        Send RegisterDropTarget oBlancoGrp C_WebDropOnControl
+        Send RegisterDropTarget oNegroGrp C_WebDropOnControl
+
+        Function OnFileDrop String sFileName BigInt iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+            String sHome
+            Boolean bPdf
+            Get EsPDF sFileName to bPdf
+            If (not(bPdf)) Begin
+                Send ShowInfoBox ("'" + sFileName + "' no es un PDF. Solo se permiten archivos PDF.")
+                Function_Return ""
+            End
+            Get RutaProyecto to sHome
+            If (hoDropTarget = oBlancoGrp) Function_Return (sHome + "blanco\" + sFileName)
+            If (hoDropTarget = oNegroGrp)  Function_Return (sHome + "negro\" + sFileName)
+            Function_Return ""
+        End_Function
+
+        Procedure OnFileFinished String sFileName String sLocalPath
+            Forward Send OnFileFinished sFileName sLocalPath
+            Send ShowInfoBox ("PDF guardado en: " + sLocalPath)
+        End_Procedure
+    End_Object
+
+End_Object

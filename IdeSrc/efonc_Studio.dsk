@@ -7,7 +7,7 @@ GroupCount=1
 HorizontalGroups=1
 [TabGroup0]
 GroupSize=40
-SelectedTab=8
+SelectedTab=12
 [Window0]
 Filename=Workspace Dashboard
 ViewType=101
@@ -25,7 +25,7 @@ Left=0
 Bottom=687
 Right=1259
 CursorLine=211
-CursorColumn=28
+CursorColumn=20
 TabIndex=1
 TabGroup=0
 [Window2]
@@ -95,17 +95,6 @@ CursorColumn=0
 TabIndex=7
 TabGroup=0
 [Window8]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugador.wo
-ViewType=1
-Top=31
-Left=0
-Bottom=687
-Right=1259
-CursorLine=0
-CursorColumn=0
-TabIndex=9
-TabGroup=0
-[Window9]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomEntrenador.wo
 ViewType=1
 Top=31
@@ -116,29 +105,7 @@ CursorLine=0
 CursorColumn=0
 TabIndex=10
 TabGroup=0
-[Window10]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
-ViewType=1
-Top=31
-Left=0
-Bottom=687
-Right=1259
-CursorLine=0
-CursorColumn=0
-TabIndex=11
-TabGroup=0
-[Window11]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashboard.wo
-ViewType=1
-Top=31
-Left=0
-Bottom=687
-Right=1259
-CursorLine=35
-CursorColumn=4
-TabIndex=12
-TabGroup=0
-[Window12]
+[Window9]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cligaDataDictionary.dd
 ViewType=3
 Top=31
@@ -147,7 +114,7 @@ Bottom=687
 Right=1259
 TabIndex=13
 TabGroup=0
-[Window13]
+[Window10]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cequipoDataDictionary.dd
 ViewType=3
 Top=31
@@ -156,7 +123,7 @@ Bottom=687
 Right=1259
 TabIndex=14
 TabGroup=0
-[Window14]
+[Window11]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cjugadorDataDictionary.dd
 ViewType=3
 Top=31
@@ -165,7 +132,7 @@ Bottom=687
 Right=1259
 TabIndex=15
 TabGroup=0
-[Window15]
+[Window12]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\centrenadorDataDictionary.dd
 ViewType=3
 Top=31
@@ -174,7 +141,7 @@ Bottom=687
 Right=1259
 TabIndex=16
 TabGroup=0
-[Window16]
+[Window13]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cposicionDataDictionary.dd
 ViewType=3
 Top=31
@@ -183,7 +150,7 @@ Bottom=687
 Right=1259
 TabIndex=17
 TabGroup=0
-[Window17]
+[Window14]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\cjugadorposicionDataDictionary.dd
 ViewType=3
 Top=31
@@ -192,7 +159,7 @@ Bottom=687
 Right=1259
 TabIndex=18
 TabGroup=0
-[Window18]
+[Window15]
 Filename=equipo
 ViewType=4
 Top=31
@@ -201,7 +168,7 @@ Bottom=687
 Right=1259
 TabIndex=19
 TabGroup=0
-[Window19]
+[Window16]
 Filename=entrenador
 ViewType=4
 Top=31
@@ -210,7 +177,7 @@ Bottom=687
 Right=1259
 TabIndex=20
 TabGroup=0
-[Window20]
+[Window17]
 Filename=C:\Program Files\DataFlex 25.0\Pkg\DataDict.pkg
 ViewType=1
 Top=31
@@ -221,7 +188,7 @@ CursorLine=4256
 CursorColumn=0
 TabIndex=21
 TabGroup=0
-[Window21]
+[Window18]
 Filename=C:\DataFlex Projects\FutbolWebApp\DDSrc\centrenadorDataDictionary.dd
 ViewType=1
 Top=31
@@ -232,7 +199,7 @@ CursorLine=0
 CursorColumn=0
 TabIndex=22
 TabGroup=0
-[Window22]
+[Window19]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugadorPosiciuon.wo
 ViewType=1
 Top=31
@@ -243,7 +210,7 @@ CursorLine=90
 CursorColumn=78
 TabIndex=23
 TabGroup=0
-[Window23]
+[Window20]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\ZoomJugador.wo
 ViewType=1
 Top=31
@@ -253,4 +220,48 @@ Right=1259
 CursorLine=218
 CursorColumn=17
 TabIndex=8
+TabGroup=0
+[Window21]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectJugador.wo
+ViewType=1
+Top=31
+Left=0
+Bottom=687
+Right=1259
+CursorLine=9
+CursorColumn=24
+TabIndex=9
+TabGroup=0
+[Window22]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
+ViewType=1
+Top=31
+Left=0
+Bottom=687
+Right=1259
+CursorLine=291
+CursorColumn=0
+TabIndex=11
+TabGroup=0
+[Window23]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SubirFiles.wo
+ViewType=1
+Top=31
+Left=0
+Bottom=687
+Right=1259
+CursorLine=12
+CursorColumn=38
+TabIndex=24
+TabGroup=0
+[Window24]
+Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashboard.wo
+ViewType=1
+Top=31
+Left=0
+Bottom=687
+Right=1259
+CursorLine=136
+CursorColumn=198
+TabIndex=12
 TabGroup=0
